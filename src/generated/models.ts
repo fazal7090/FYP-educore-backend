@@ -10,4 +10,6 @@
  */
 export type * from './models/User.js'
 export type * from './models/Course.js'
+export type * from './models/Section.js'
+export type * from './models/Lecture.js'
 export type * from './commonInputTypes.js'

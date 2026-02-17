@@ -43,9 +43,57 @@ model Course {
   createdAt    DateTime     @default(now())
   updatedAt    DateTime     @updatedAt
 
+  section Section[]
+  lectures Lecture[]
+
   @@index([teacherId])
   @@index([status])
 }
+
+model Section {
+  id        String   @id @default(uuid())
+
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  title     String           // "Introduction", "Module 1"
+  order     Int              // 1,2,3... inside course
+
+  lectures  Lecture[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([courseId, order])   // no duplicate section number
+  @@index([courseId])
+}
+
+model Lecture {
+  id        String   @id @default(uuid())
+
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  sectionId String
+  section   Section  @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  title     String          // "What is JavaScript?"
+  order     Int             // lecture number inside section
+
+  videoUrl  String?         // Cloudinary/S3/Youtube link
+  durationSec Int?          // optional
+  summary   String?         // short description
+
+  isPreview Boolean @default(false)   // free lecture preview
+  isPublished Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([sectionId, order])  // Lecture 1,2,3 inside section
+  @@index([courseId])
+}
+
 
 
 enum CourseStatus {

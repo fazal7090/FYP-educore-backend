@@ -8,6 +8,7 @@ import { morganMiddleware } from './logger/morgan.middleware';
 import { AuthModule } from './auth/auth.module';
 import { JwtModule } from '@nestjs/jwt';
 import { CoursesModule } from './courses/courses.module';
+import { SectionsModule } from './sections/sections.module';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { CoursesModule } from './courses/courses.module';
       global: true
     }),
     CoursesModule,
+    SectionsModule,
   ]
   ,
   controllers: [AppController],
